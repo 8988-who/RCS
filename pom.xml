@@ -20,6 +20,17 @@
         <spring.version>5.3.27</spring.version>
     </properties>
 
+    <distributionManagement>
+        <repository>
+            <id>gitlab-maven</id>
+            <url>https://zwznkj.net:913/api/v4/projects/3/packages/maven</url>
+        </repository>
+        <snapshotRepository>
+            <id>gitlab-maven</id>
+            <url>https://zwznkj.net:913/api/v4/projects/3/packages/maven</url>
+        </snapshotRepository>
+    </distributionManagement>
+
     <dependencies>
         <!-- 仅用于可选的 Spring 自动配置与 REST 接口，使用方按需提供 -->
         <dependency>
