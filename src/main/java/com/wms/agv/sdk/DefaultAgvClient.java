@@ -4,6 +4,7 @@ import com.wms.agv.sdk.dto.AgvBindShelfDTO;
 import com.wms.agv.sdk.dto.AgvCancelTaskDTO;
 import com.wms.agv.sdk.dto.AgvContinueTaskDTO;
 import com.wms.agv.sdk.dto.AgvCreateTaskDTO;
+import com.wms.agv.sdk.dto.AgvPositionDTO;
 import com.wms.agv.sdk.dto.AgvPriorityTaskDTO;
 import com.wms.agv.sdk.dto.AgvSyncMapDTO;
 
@@ -162,40 +163,40 @@ public class DefaultAgvClient implements AgvClient {
             if (dto == null) {
                 return AgvResult.fail("参数不能为空");
             }
-            if (isBlank(dto.getCreateTaskStart())) {
-                return AgvResult.fail("起点不能为空");
+            if (isBlank(dto.getTaskTyp())) {
+                return AgvResult.fail("任务类型不能为空");
             }
-            if (isBlank(dto.getCreateTaskEnd())) {
-                return AgvResult.fail("终点不能为空");
+            List<AgvPositionDTO> points = dto.getPositionCodePath();
+            if (points == null || points.isEmpty()) {
+                return AgvResult.fail("路径不能为空");
             }
-            if (isBlank(dto.getCreateTaskTempCpde())) {
-                return AgvResult.fail("任务模板不能为空");
-            }
-            if (isBlank(dto.getCreateTaskLevel())) {
-                return AgvResult.fail("优先级不能为空");
-            }
-            if (isBlank(dto.getCreateTaskCode())) {
-                return AgvResult.fail("AGV编号不能为空");
-            }
-            String[] start = splitPosition(dto.getCreateTaskStart());
-            if (start == null) {
-                return AgvResult.fail("起点格式不正确");
-            }
-            String[] end = splitPosition(dto.getCreateTaskEnd());
-            if (end == null) {
-                return AgvResult.fail("终点格式不正确");
+
+            List<Map<String, Object>> positionCodePath = new ArrayList<>();
+            for (AgvPositionDTO point : points) {
+                if (point == null || isBlank(point.getPositionCode()) || isBlank(point.getType())) {
+                    return AgvResult.fail("路径格式不正确");
+                }
+                Map<String, Object> position = new LinkedHashMap<>();
+                position.put("positionCode", point.getPositionCode());
+                position.put("type", point.getType());
+                positionCodePath.add(position);
             }
 
             Map<String, Object> params = new LinkedHashMap<>();
             params.put("reqCode", uuid32());
-            params.put("taskTyp", dto.getCreateTaskTempCpde());
-            params.put("priority", dto.getCreateTaskLevel());
-            params.put("agvCode", dto.getCreateTaskCode());
-            params.put("podCode", dto.getPodCode());
-
-            List<Map<String, Object>> positionCodePath = new ArrayList<>();
-            positionCodePath.add(position(start));
-            positionCodePath.add(position(end));
+            if (!isBlank(dto.getTaskCode())) {
+                params.put("taskCode", dto.getTaskCode());
+            }
+            params.put("taskTyp", dto.getTaskTyp());
+            if (!isBlank(dto.getPriority())) {
+                params.put("priority", dto.getPriority());
+            }
+            if (!isBlank(dto.getAgvCode())) {
+                params.put("agvCode", dto.getAgvCode());
+            }
+            if (!isBlank(dto.getPodCode())) {
+                params.put("podCode", dto.getPodCode());
+            }
             params.put("positionCodePath", positionCodePath);
 
             AgvResult<Object> result = doRequest(API_CREATE_TASK, params);
@@ -296,21 +297,6 @@ public class DefaultAgvClient implements AgvClient {
             return AgvResult.ok(result.get("data"), message);
         }
         return AgvResult.fail("AGV系统" + (message == null ? "" : message));
-    }
-
-    private static Map<String, Object> position(String[] point) {
-        Map<String, Object> position = new LinkedHashMap<>();
-        position.put("positionCode", point[0]);
-        position.put("type", point[1]);
-        return position;
-    }
-
-    private static String[] splitPosition(String value) {
-        String[] parts = value.split("\\$", -1);
-        if (parts.length != 2 || isBlank(parts[0]) || isBlank(parts[1])) {
-            return null;
-        }
-        return parts;
     }
 
     private static String uuid32() {

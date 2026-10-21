@@ -6,7 +6,7 @@
 
     <groupId>com.wms.agv</groupId>
     <artifactId>agv-sdk</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.2</version>
     <packaging>jar</packaging>
 
     <name>agv-sdk</name>

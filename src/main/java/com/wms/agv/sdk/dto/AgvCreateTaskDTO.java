@@ -1,48 +1,66 @@
 package com.wms.agv.sdk.dto;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
- * 创建任务请求，起点/终点格式为 positionCode$type。
+ * 创建任务请求，字段与 RCS genAgvSchedulingTask 参数对齐。
  */
 public class AgvCreateTaskDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private String createTaskStart;
+    /**
+     * 自定义任务号，可选；不传由 RCS 生成
+     */
+    private String taskCode;
 
-    private String createTaskEnd;
+    /**
+     * 任务类型/任务模板
+     */
+    private String taskTyp;
 
-    private String createTaskTempCpde;
+    private String priority;
+
+    private String agvCode;
 
     private String podCode;
 
-    private String createTaskLevel;
+    /**
+     * 路径点位，至少一个；每项包含 positionCode 和 type
+     */
+    private List<AgvPositionDTO> positionCodePath;
 
-    private String createTaskCode;
-
-    public String getCreateTaskStart() {
-        return createTaskStart;
+    public String getTaskCode() {
+        return taskCode;
     }
 
-    public void setCreateTaskStart(String createTaskStart) {
-        this.createTaskStart = createTaskStart;
+    public void setTaskCode(String taskCode) {
+        this.taskCode = taskCode;
     }
 
-    public String getCreateTaskEnd() {
-        return createTaskEnd;
+    public String getTaskTyp() {
+        return taskTyp;
     }
 
-    public void setCreateTaskEnd(String createTaskEnd) {
-        this.createTaskEnd = createTaskEnd;
+    public void setTaskTyp(String taskTyp) {
+        this.taskTyp = taskTyp;
     }
 
-    public String getCreateTaskTempCpde() {
-        return createTaskTempCpde;
+    public String getPriority() {
+        return priority;
     }
 
-    public void setCreateTaskTempCpde(String createTaskTempCpde) {
-        this.createTaskTempCpde = createTaskTempCpde;
+    public void setPriority(String priority) {
+        this.priority = priority;
+    }
+
+    public String getAgvCode() {
+        return agvCode;
+    }
+
+    public void setAgvCode(String agvCode) {
+        this.agvCode = agvCode;
     }
 
     public String getPodCode() {
@@ -53,19 +71,11 @@ public class AgvCreateTaskDTO implements Serializable {
         this.podCode = podCode;
     }
 
-    public String getCreateTaskLevel() {
-        return createTaskLevel;
+    public List<AgvPositionDTO> getPositionCodePath() {
+        return positionCodePath;
     }
 
-    public void setCreateTaskLevel(String createTaskLevel) {
-        this.createTaskLevel = createTaskLevel;
-    }
-
-    public String getCreateTaskCode() {
-        return createTaskCode;
-    }
-
-    public void setCreateTaskCode(String createTaskCode) {
-        this.createTaskCode = createTaskCode;
+    public void setPositionCodePath(List<AgvPositionDTO> positionCodePath) {
+        this.positionCodePath = positionCodePath;
     }
 }
