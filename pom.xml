@@ -31,6 +31,7 @@
         </snapshotRepository>
     </distributionManagement>
 
+
     <dependencies>
         <!-- 仅用于可选的 Spring 自动配置与 REST 接口，使用方按需提供 -->
         <dependency>
