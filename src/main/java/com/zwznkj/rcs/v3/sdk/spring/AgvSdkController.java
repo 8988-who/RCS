@@ -1,14 +1,14 @@
-package com.wms.agv.sdk.spring;
+package com.zwznkj.rcs.v3.sdk.spring;
 
-import com.wms.agv.sdk.AgvClient;
-import com.wms.agv.sdk.AgvDictItem;
-import com.wms.agv.sdk.AgvResult;
-import com.wms.agv.sdk.dto.AgvBindShelfDTO;
-import com.wms.agv.sdk.dto.AgvCancelTaskDTO;
-import com.wms.agv.sdk.dto.AgvContinueTaskDTO;
-import com.wms.agv.sdk.dto.AgvCreateTaskDTO;
-import com.wms.agv.sdk.dto.AgvPriorityTaskDTO;
-import com.wms.agv.sdk.dto.AgvSyncMapDTO;
+import com.zwznkj.rcs.v3.sdk.AgvClient;
+import com.zwznkj.rcs.v3.sdk.AgvDictItem;
+import com.zwznkj.rcs.v3.sdk.AgvResult;
+import com.zwznkj.rcs.v3.sdk.dto.AgvBindShelfDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvCancelTaskDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvContinueTaskDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvCreateTaskDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvPriorityTaskDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvSyncMapDTO;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

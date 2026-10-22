@@ -1,6 +1,6 @@
-package com.wms.agv.sdk.spring;
+package com.zwznkj.rcs.v3.sdk.spring;
 
-import com.wms.agv.sdk.AgvClientConfig;
+import com.zwznkj.rcs.v3.sdk.AgvClientConfig;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.time.Duration;

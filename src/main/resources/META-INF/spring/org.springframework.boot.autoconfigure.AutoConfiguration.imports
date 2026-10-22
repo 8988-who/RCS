@@ -1,2 +1,2 @@
-com.wms.agv.sdk.spring.AgvAutoConfiguration
-com.wms.agv.sdk.spring.AgvWebAutoConfiguration
+com.zwznkj.rcs.v3.sdk.spring.AgvAutoConfiguration
+com.zwznkj.rcs.v3.sdk.spring.AgvWebAutoConfiguration

@@ -1,4 +1,4 @@
-package com.wms.agv.sdk;
+package com.zwznkj.rcs.v3.sdk;
 
 import java.io.Serializable;
 

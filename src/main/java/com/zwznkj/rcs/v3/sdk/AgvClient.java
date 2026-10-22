@@ -1,11 +1,11 @@
-package com.wms.agv.sdk;
+package com.zwznkj.rcs.v3.sdk;
 
-import com.wms.agv.sdk.dto.AgvBindShelfDTO;
-import com.wms.agv.sdk.dto.AgvCancelTaskDTO;
-import com.wms.agv.sdk.dto.AgvContinueTaskDTO;
-import com.wms.agv.sdk.dto.AgvCreateTaskDTO;
-import com.wms.agv.sdk.dto.AgvPriorityTaskDTO;
-import com.wms.agv.sdk.dto.AgvSyncMapDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvBindShelfDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvCancelTaskDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvContinueTaskDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvCreateTaskDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvPriorityTaskDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvSyncMapDTO;
 
 import java.util.List;
 import java.util.Map;

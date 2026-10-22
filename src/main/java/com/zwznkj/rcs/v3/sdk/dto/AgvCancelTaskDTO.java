@@ -1,4 +1,4 @@
-package com.wms.agv.sdk.dto;
+package com.zwznkj.rcs.v3.sdk.dto;
 
 import java.io.Serializable;
 
@@ -9,6 +9,9 @@ public class AgvCancelTaskDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    /**
+     * 要取消的任务号，必填，对应 RCS 的 taskCode。
+     */
     private String agvTaskCodeCancel;
 
     public String getAgvTaskCodeCancel() {
