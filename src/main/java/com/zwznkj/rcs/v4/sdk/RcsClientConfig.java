@@ -15,6 +15,7 @@ public final class RcsClientConfig {
     private final Duration connectTimeout;
     private final Duration requestTimeout;
     private final Map<String, String> headers;
+    private final boolean insecureSkipVerify;
 
     private RcsClientConfig(Builder builder) {
         this.baseUrl = normalizeBaseUrl(builder.baseUrl);
@@ -22,6 +23,7 @@ public final class RcsClientConfig {
         this.connectTimeout = builder.connectTimeout;
         this.requestTimeout = builder.requestTimeout;
         this.headers = Collections.unmodifiableMap(new LinkedHashMap<>(builder.headers));
+        this.insecureSkipVerify = builder.insecureSkipVerify;
     }
 
     public static Builder builder() {
@@ -63,6 +65,10 @@ public final class RcsClientConfig {
         return headers;
     }
 
+    public boolean isInsecureSkipVerify() {
+        return insecureSkipVerify;
+    }
+
     public static final class Builder {
 
         private String baseUrl;
@@ -70,6 +76,7 @@ public final class RcsClientConfig {
         private Duration connectTimeout = Duration.ofSeconds(5);
         private Duration requestTimeout = Duration.ofSeconds(30);
         private Map<String, String> headers = new LinkedHashMap<>();
+        private boolean insecureSkipVerify = false;
 
         private Builder() {
         }
@@ -105,6 +112,11 @@ public final class RcsClientConfig {
             if (headers != null) {
                 this.headers.putAll(headers);
             }
+            return this;
+        }
+
+        public Builder insecureSkipVerify(boolean insecureSkipVerify) {
+            this.insecureSkipVerify = insecureSkipVerify;
             return this;
         }
 

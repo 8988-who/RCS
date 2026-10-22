@@ -6,7 +6,7 @@
 
     <groupId>com.wms.agv</groupId>
     <artifactId>rcs-v4-sdk</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <packaging>jar</packaging>
 
     <name>rcs-v4-sdk</name>

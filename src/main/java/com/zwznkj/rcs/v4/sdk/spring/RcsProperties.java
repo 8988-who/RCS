@@ -23,6 +23,12 @@ public class RcsProperties {
      */
     private String version = "4.3";
 
+    /**
+     * 是否跳过 SSL 证书和主机名校验。
+     * <p>仅限测试环境使用，默认 false；生产环境应使用受信任的证书或完整证书链。</p>
+     */
+    private boolean insecureSkipVerify = false;
+
     private Duration connectTimeout = Duration.ofSeconds(5);
 
     private Duration requestTimeout = Duration.ofSeconds(30);
@@ -38,6 +44,7 @@ public class RcsProperties {
                 .connectTimeout(connectTimeout)
                 .requestTimeout(requestTimeout)
                 .headers(headers)
+                .insecureSkipVerify(insecureSkipVerify)
                 .build();
     }
 
@@ -51,6 +58,14 @@ public class RcsProperties {
 
     public String getVersion() {
         return version;
+    }
+
+    public boolean isInsecureSkipVerify() {
+        return insecureSkipVerify;
+    }
+
+    public void setInsecureSkipVerify(boolean insecureSkipVerify) {
+        this.insecureSkipVerify = insecureSkipVerify;
     }
 
     public void setVersion(String version) {
