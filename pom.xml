@@ -6,7 +6,7 @@
 
     <groupId>com.wms.agv</groupId>
     <artifactId>rcs-v4-sdk</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <packaging>jar</packaging>
 
     <name>rcs-v4-sdk</name>
@@ -44,6 +44,13 @@
             <groupId>org.springframework</groupId>
             <artifactId>spring-web</artifactId>
             <version>${spring.version}</version>
+            <scope>provided</scope>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.13.4.2</version>
             <scope>provided</scope>
             <optional>true</optional>
         </dependency>

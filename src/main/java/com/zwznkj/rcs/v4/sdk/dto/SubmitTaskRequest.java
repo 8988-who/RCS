@@ -1,5 +1,8 @@
 package com.zwznkj.rcs.v4.sdk.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.zwznkj.rcs.v4.sdk.dto.jackson.RobotCodeDeserializer;
+
 import java.io.Serializable;
 import java.util.List;
 
@@ -37,8 +40,10 @@ public class SubmitTaskRequest implements Serializable {
     private String robotType;
 
     /**
-     * 指定机器人编码列表，可选；为空时不指定，由 RCS 自动分配（是否允许取决于 RCS 配置）。
+     * 指定机器人编码列表，可选。
+     * 支持 {@code []}、单个字符串或空字符串；空字符串按空列表处理，为空时不发送给 RCS，由 RCS 自动分配。
      */
+    @JsonDeserialize(using = RobotCodeDeserializer.class)
     private List<String> robotCode;
 
     /**
