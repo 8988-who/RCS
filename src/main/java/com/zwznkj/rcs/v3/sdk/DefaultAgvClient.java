@@ -28,7 +28,6 @@ public class DefaultAgvClient implements AgvClient {
     private static final String API_CANCEL_TASK = "cancelTask";
     private static final String API_SET_PRIORITY = "setTaskPriority";
 
-    private static final String MSG_OPERATE_ERROR = "操作失败:发生错误";
     private static final String MSG_MAP_ERROR = "获取失败:发生错误";
 
     private final AgvClientConfig config;
@@ -148,12 +147,12 @@ public class DefaultAgvClient implements AgvClient {
 
             AgvResult<Object> result = doRequest(API_BIND_POD, params);
             if (!result.isSuccess()) {
-                return AgvResult.fail(MSG_OPERATE_ERROR);
+                return AgvResult.fail(result.getMsg());
             }
             return AgvResult.<Void>ok(null, "操作成功");
         } catch (Exception e) {
             LOG.log(System.Logger.Level.ERROR, "AGV储位货架绑定解绑失败", e);
-            return AgvResult.fail(MSG_OPERATE_ERROR);
+            return AgvResult.fail("AGV接口请求失败:" + e.getMessage());
         }
     }
 
@@ -201,12 +200,12 @@ public class DefaultAgvClient implements AgvClient {
 
             AgvResult<Object> result = doRequest(API_CREATE_TASK, params);
             if (!result.isSuccess()) {
-                return AgvResult.fail(MSG_OPERATE_ERROR);
+                return AgvResult.fail(result.getMsg());
             }
             return AgvResult.<Void>ok(null, "操作成功");
         } catch (Exception e) {
             LOG.log(System.Logger.Level.ERROR, "AGV创建任务失败", e);
-            return AgvResult.fail(MSG_OPERATE_ERROR);
+            return AgvResult.fail("AGV接口请求失败:" + e.getMessage());
         }
     }
 
@@ -222,12 +221,12 @@ public class DefaultAgvClient implements AgvClient {
 
             AgvResult<Object> result = doRequest(API_CONTINUE_TASK, params);
             if (!result.isSuccess()) {
-                return AgvResult.fail(MSG_OPERATE_ERROR);
+                return AgvResult.fail(result.getMsg());
             }
             return AgvResult.<Void>ok(null, "操作成功");
         } catch (Exception e) {
             LOG.log(System.Logger.Level.ERROR, "AGV继续任务失败", e);
-            return AgvResult.fail(MSG_OPERATE_ERROR);
+            return AgvResult.fail("AGV接口请求失败:" + e.getMessage());
         }
     }
 
@@ -243,12 +242,12 @@ public class DefaultAgvClient implements AgvClient {
 
             AgvResult<Object> result = doRequest(API_CANCEL_TASK, params);
             if (!result.isSuccess()) {
-                return AgvResult.fail(MSG_OPERATE_ERROR);
+                return AgvResult.fail(result.getMsg());
             }
             return AgvResult.<Void>ok(null, "操作成功");
         } catch (Exception e) {
             LOG.log(System.Logger.Level.ERROR, "AGV取消任务失败", e);
-            return AgvResult.fail(MSG_OPERATE_ERROR);
+            return AgvResult.fail("AGV接口请求失败:" + e.getMessage());
         }
     }
 
@@ -275,12 +274,12 @@ public class DefaultAgvClient implements AgvClient {
 
             AgvResult<Object> result = doRequest(API_SET_PRIORITY, params);
             if (!result.isSuccess()) {
-                return AgvResult.fail(MSG_OPERATE_ERROR);
+                return AgvResult.fail(result.getMsg());
             }
             return AgvResult.<Void>ok(null, "操作成功");
         } catch (Exception e) {
             LOG.log(System.Logger.Level.ERROR, "AGV任务优先级设置失败", e);
-            return AgvResult.fail(MSG_OPERATE_ERROR);
+            return AgvResult.fail("AGV接口请求失败:" + e.getMessage());
         }
     }
 
@@ -288,6 +287,8 @@ public class DefaultAgvClient implements AgvClient {
         String body = transport.post(methodName, params);
         Object parsed = Json.parse(body);
         if (!(parsed instanceof Map)) {
+            LOG.log(System.Logger.Level.ERROR,
+                    "AGV接口[{0}]返回数据格式错误, response={1}", methodName, body);
             return AgvResult.fail("AGV系统返回数据格式错误");
         }
         Map<?, ?> result = (Map<?, ?>) parsed;
@@ -296,6 +297,9 @@ public class DefaultAgvClient implements AgvClient {
         if ("0".equals(code)) {
             return AgvResult.ok(result.get("data"), message);
         }
+        LOG.log(System.Logger.Level.ERROR,
+                "AGV接口[{0}]调用失败, code={1}, message={2}, response={3}",
+                methodName, code, message, body);
         return AgvResult.fail("AGV系统" + (message == null ? "" : message));
     }
 
