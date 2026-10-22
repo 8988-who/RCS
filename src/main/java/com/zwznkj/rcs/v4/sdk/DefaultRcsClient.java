@@ -173,8 +173,10 @@ public class DefaultRcsClient implements RcsClient {
         }
 
         LOG.log(System.Logger.Level.ERROR,
-                "RCS接口[" + api.getCode() + "]调用失败，code=" + code
-                        + ", message=" + message + ", response=" + body);
+                "RCS接口[" + api.getCode() + "]调用失败" + System.lineSeparator()
+                        + "  code     = " + code + System.lineSeparator()
+                        + "  message  = " + message + System.lineSeparator()
+                        + "  response = " + body);
         return RcsResult.fail("RCS系统" + (message == null ? "" : message));
     }
 
