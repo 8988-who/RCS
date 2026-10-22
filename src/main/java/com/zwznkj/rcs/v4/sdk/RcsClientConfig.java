@@ -1,4 +1,4 @@
-package com.zwznkj.rcs.v3.sdk;
+package com.zwznkj.rcs.v4.sdk;
 
 import java.time.Duration;
 import java.util.Collections;
@@ -6,19 +6,19 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * AGV 客户端配置，支持纯 Java Builder 方式构造。
+ * RCS 客户端配置，支持纯 Java Builder 方式构造。
  */
-public final class AgvClientConfig {
+public final class RcsClientConfig {
 
     private final String baseUrl;
-    private final String mapCode;
+    private final String version;
     private final Duration connectTimeout;
     private final Duration requestTimeout;
     private final Map<String, String> headers;
 
-    private AgvClientConfig(Builder builder) {
+    private RcsClientConfig(Builder builder) {
         this.baseUrl = normalizeBaseUrl(builder.baseUrl);
-        this.mapCode = builder.mapCode;
+        this.version = builder.version;
         this.connectTimeout = builder.connectTimeout;
         this.requestTimeout = builder.requestTimeout;
         this.headers = Collections.unmodifiableMap(new LinkedHashMap<>(builder.headers));
@@ -34,7 +34,7 @@ public final class AgvClientConfig {
 
     private static String normalizeBaseUrl(String baseUrl) {
         if (baseUrl == null || baseUrl.trim().isEmpty()) {
-            throw new IllegalArgumentException("agv.base-url 不能为空");
+            throw new IllegalArgumentException("rcs.base-url 不能为空");
         }
         String value = baseUrl.trim();
         while (value.endsWith("/")) {
@@ -47,8 +47,8 @@ public final class AgvClientConfig {
         return baseUrl;
     }
 
-    public String getMapCode() {
-        return mapCode;
+    public String getVersion() {
+        return version;
     }
 
     public Duration getConnectTimeout() {
@@ -66,7 +66,7 @@ public final class AgvClientConfig {
     public static final class Builder {
 
         private String baseUrl;
-        private String mapCode;
+        private String version = "4.3";
         private Duration connectTimeout = Duration.ofSeconds(5);
         private Duration requestTimeout = Duration.ofSeconds(30);
         private Map<String, String> headers = new LinkedHashMap<>();
@@ -79,8 +79,8 @@ public final class AgvClientConfig {
             return this;
         }
 
-        public Builder mapCode(String mapCode) {
-            this.mapCode = mapCode;
+        public Builder version(String version) {
+            this.version = version;
             return this;
         }
 
@@ -108,14 +108,14 @@ public final class AgvClientConfig {
             return this;
         }
 
-        public AgvClientConfig build() {
+        public RcsClientConfig build() {
             if (connectTimeout == null || connectTimeout.isNegative() || connectTimeout.isZero()) {
-                throw new IllegalArgumentException("agv.connect-timeout 必须大于 0");
+                throw new IllegalArgumentException("rcs.connect-timeout 必须大于 0");
             }
             if (requestTimeout == null || requestTimeout.isNegative() || requestTimeout.isZero()) {
-                throw new IllegalArgumentException("agv.request-timeout 必须大于 0");
+                throw new IllegalArgumentException("rcs.request-timeout 必须大于 0");
             }
-            return new AgvClientConfig(this);
+            return new RcsClientConfig(this);
         }
     }
 }

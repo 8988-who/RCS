@@ -1,6 +1,6 @@
-package com.zwznkj.rcs.v3.sdk.spring;
+package com.zwznkj.rcs.v4.sdk.spring;
 
-import com.zwznkj.rcs.v3.sdk.AgvClientConfig;
+import com.zwznkj.rcs.v4.sdk.RcsClientConfig;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.time.Duration;
@@ -8,20 +8,20 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * application.yml 中以 agv 开头的配置。
+ * application.yml 中以 rcs 开头的配置。
  */
-@ConfigurationProperties(prefix = "agv")
-public class AgvProperties {
+@ConfigurationProperties(prefix = "rcs")
+public class RcsProperties {
 
     /**
-     * AGV 调度系统地址，例如 http://127.0.0.1:8181/rcs
+     * RCS 服务地址，例如 http://127.0.0.1:8080
      */
     private String baseUrl;
 
     /**
-     * 地图简称，对应原系统参数 wms.agv.mapCode
+     * 协议版本，对应请求头 X-lr-version，默认 4.3
      */
-    private String mapCode;
+    private String version = "4.3";
 
     private Duration connectTimeout = Duration.ofSeconds(5);
 
@@ -31,10 +31,10 @@ public class AgvProperties {
 
     private Api api = new Api();
 
-    public AgvClientConfig toClientConfig() {
-        return AgvClientConfig.builder()
+    public RcsClientConfig toClientConfig() {
+        return RcsClientConfig.builder()
                 .baseUrl(baseUrl)
-                .mapCode(mapCode)
+                .version(version)
                 .connectTimeout(connectTimeout)
                 .requestTimeout(requestTimeout)
                 .headers(headers)
@@ -49,12 +49,12 @@ public class AgvProperties {
         this.baseUrl = baseUrl;
     }
 
-    public String getMapCode() {
-        return mapCode;
+    public String getVersion() {
+        return version;
     }
 
-    public void setMapCode(String mapCode) {
-        this.mapCode = mapCode;
+    public void setVersion(String version) {
+        this.version = version;
     }
 
     public Duration getConnectTimeout() {
@@ -99,7 +99,7 @@ public class AgvProperties {
         /**
          * REST 接口路径前缀
          */
-        private String basePath = "/business/agv";
+        private String basePath = "/api/v1/agv";
 
         public boolean isEnabled() {
             return enabled;

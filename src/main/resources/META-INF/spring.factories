@@ -1,3 +1,3 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-com.zwznkj.rcs.v3.sdk.spring.AgvAutoConfiguration,\
-com.zwznkj.rcs.v3.sdk.spring.AgvWebAutoConfiguration
+com.zwznkj.rcs.v4.sdk.spring.RcsAutoConfiguration,\
+com.zwznkj.rcs.v4.sdk.spring.RcsWebAutoConfiguration

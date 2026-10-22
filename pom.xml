@@ -5,12 +5,12 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.wms.agv</groupId>
-    <artifactId>agv-sdk</artifactId>
-    <version>1.0.5</version>
+    <artifactId>rcs-v4-sdk</artifactId>
+    <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>agv-sdk</name>
-    <description>AGV/RCS 低耦合 Java SDK，提供地图同步、货架绑定、任务创建/继续/取消/优先级等能力</description>
+    <name>rcs-v4-sdk</name>
+    <description>RCS v4 低耦合 Java SDK，提供任务下发/取消/继续、货架绑定/解绑、通用请求能力</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -30,7 +30,6 @@
             <url>https://zwznkj.net:913/api/v4/projects/3/packages/maven</url>
         </snapshotRepository>
     </distributionManagement>
-
 
     <dependencies>
         <!-- 仅用于可选的 Spring 自动配置与 REST 接口，使用方按需提供 -->
