@@ -3,7 +3,7 @@
 ## 引依赖
 
 ```xml
-        <dependency>
+<dependency>
     <groupId>com.wms.agv</groupId>
     <artifactId>agv-sdk</artifactId>
     <version>1.0.4</version>
