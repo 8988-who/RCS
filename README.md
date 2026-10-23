@@ -3,11 +3,20 @@
 ## 引依赖
 
 ```xml
-<dependency>
-    <groupId>com.wms.agv</groupId>
-    <artifactId>rcs-v4-sdk</artifactId>
-    <version>1.0.3</version>
-</dependency>
+<repositories>
+    <repository>
+        <id>gitlab-maven</id>
+        <url>https://zwznkj.net:913/api/v4/projects/3/packages/maven</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>com.wms.agv</groupId>
+        <artifactId>rcs-v4-sdk</artifactId>
+        <version>1.0.3</version>
+    </dependency>
+</dependencies>
 ```
 
 ## 写配置
