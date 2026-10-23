@@ -15,12 +15,12 @@
 ```yml
 rcs:
   base-url: https://192.168.2.240/rcs/rtas/		# rcs对接地址
-  version: "4.3"															# rcs版本
-  insecure-skip-verify: true  								# 开启跳过证书校验模式
+  version: "4.3"								# rcs版本
+  insecure-skip-verify: true  					# 开启跳过证书校验模式
   connect-timeout: 5s
   request-timeout: 30s
   api:
-    enabled: false          									# 需要自带 REST 接口时改成 true
+    enabled: false          					# 需要自带 REST 接口时改成 true
     base-path: /api/v1/agv
 ```
 
