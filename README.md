@@ -1,6 +1,6 @@
 # rcs-v3-sdk 使用说明
 
-AGV/RCS v3 低耦合 Java SDK，对应原 WMS `AgvController` 的能力，提供地图同步、货架绑定、任务创建/继续/取消/优先级和通用请求，不依赖 WMS 业务代码。
+AGV/RCS v3 低耦合 Java SDK，提供地图同步、货架绑定、任务创建/继续/取消/优先级和通用请求，不依赖 WMS 业务代码。
 
 ## 环境要求
 
