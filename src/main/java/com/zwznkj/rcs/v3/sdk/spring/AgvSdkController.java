@@ -8,7 +8,9 @@ import com.zwznkj.rcs.v3.sdk.dto.AgvCancelTaskDTO;
 import com.zwznkj.rcs.v3.sdk.dto.AgvContinueTaskDTO;
 import com.zwznkj.rcs.v3.sdk.dto.AgvCreateTaskDTO;
 import com.zwznkj.rcs.v3.sdk.dto.AgvPriorityTaskDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvQueryTaskStatusDTO;
 import com.zwznkj.rcs.v3.sdk.dto.AgvSyncMapDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvTaskStatusDTO;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -50,6 +52,11 @@ public class AgvSdkController {
     @PostMapping("/createTask")
     public AgvResult<Void> createTask(@RequestBody AgvCreateTaskDTO dto) {
         return agvClient.createTask(dto);
+    }
+
+    @PostMapping("/queryTaskStatus")
+    public AgvResult<List<AgvTaskStatusDTO>> queryTaskStatus(@RequestBody AgvQueryTaskStatusDTO dto) {
+        return agvClient.queryTaskStatus(dto);
     }
 
     @PostMapping("/continueTask")

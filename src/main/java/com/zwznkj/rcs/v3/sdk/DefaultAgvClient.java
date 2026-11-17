@@ -6,7 +6,9 @@ import com.zwznkj.rcs.v3.sdk.dto.AgvContinueTaskDTO;
 import com.zwznkj.rcs.v3.sdk.dto.AgvCreateTaskDTO;
 import com.zwznkj.rcs.v3.sdk.dto.AgvPositionDTO;
 import com.zwznkj.rcs.v3.sdk.dto.AgvPriorityTaskDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvQueryTaskStatusDTO;
 import com.zwznkj.rcs.v3.sdk.dto.AgvSyncMapDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvTaskStatusDTO;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -24,6 +26,7 @@ public class DefaultAgvClient implements AgvClient {
     private static final String API_SYNC_MAP = "syncMapDatas";
     private static final String API_BIND_POD = "bindPodAndBerth";
     private static final String API_CREATE_TASK = "genAgvSchedulingTask";
+    private static final String API_QUERY_TASK_STATUS = "queryTaskStatus";
     private static final String API_CONTINUE_TASK = "continueTask";
     private static final String API_CANCEL_TASK = "cancelTask";
     private static final String API_SET_PRIORITY = "setTaskPriority";
@@ -205,6 +208,69 @@ public class DefaultAgvClient implements AgvClient {
             return AgvResult.<Void>ok(null, "操作成功");
         } catch (Exception e) {
             LOG.log(System.Logger.Level.ERROR, "AGV创建任务失败", e);
+            return AgvResult.fail("AGV接口请求失败:" + e.getMessage());
+        }
+    }
+
+    @Override
+    public AgvResult<List<AgvTaskStatusDTO>> queryTaskStatus(AgvQueryTaskStatusDTO dto) {
+        try {
+            if (dto == null) {
+                return AgvResult.fail("参数不能为空");
+            }
+
+            String agvCode = isBlank(dto.getAgvCode()) ? null : dto.getAgvCode().trim();
+            List<String> taskCodes = new ArrayList<>();
+            if (dto.getTaskCodes() != null) {
+                for (String taskCode : dto.getTaskCodes()) {
+                    if (!isBlank(taskCode)) {
+                        taskCodes.add(taskCode.trim());
+                    }
+                }
+            }
+            if (agvCode != null && !taskCodes.isEmpty()) {
+                return AgvResult.fail("任务单编号数组与AGV编号只能传其中之一");
+            }
+            if (agvCode == null && taskCodes.isEmpty()) {
+                return AgvResult.fail("任务单编号数组和AGV编号不能同时为空");
+            }
+
+            Map<String, Object> params = new LinkedHashMap<>();
+            params.put("reqCode", uuid32());
+            if (agvCode != null) {
+                params.put("agvCode", agvCode);
+            }
+            if (!taskCodes.isEmpty()) {
+                params.put("taskCodes", taskCodes);
+            }
+
+            AgvResult<Object> result = doRequest(API_QUERY_TASK_STATUS, params);
+            if (!result.isSuccess()) {
+                return AgvResult.fail(result.getMsg());
+            }
+
+            List<AgvTaskStatusDTO> statuses = new ArrayList<>();
+            Object data = result.getData();
+            if (data != null) {
+                if (!(data instanceof List)) {
+                    return AgvResult.fail("AGV系统返回数据格式错误");
+                }
+                for (Object element : (List<?>) data) {
+                    if (!(element instanceof Map)) {
+                        continue;
+                    }
+                    Map<?, ?> map = (Map<?, ?>) element;
+                    AgvTaskStatusDTO status = new AgvTaskStatusDTO();
+                    status.setTaskCode(asString(map.get("taskCode")));
+                    status.setTaskStatus(asString(map.get("taskStatus")));
+                    status.setAgvCode(asString(map.get("agvCode")));
+                    status.setTaskTyp(asString(map.get("taskTyp")));
+                    statuses.add(status);
+                }
+            }
+            return AgvResult.ok(statuses, result.getMsg());
+        } catch (Exception e) {
+            LOG.log(System.Logger.Level.ERROR, "AGV查询任务状态失败", e);
             return AgvResult.fail("AGV接口请求失败:" + e.getMessage());
         }
     }

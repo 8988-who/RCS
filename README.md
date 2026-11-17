@@ -21,7 +21,7 @@ AGV/RCS v3 低耦合 Java SDK，提供地图同步、货架绑定、任务创建
     <dependency>
         <groupId>com.wms.agv</groupId>
         <artifactId>agv-sdk</artifactId>
-        <version>1.0.5</version>
+        <version>1.0.6</version>
     </dependency>
 </dependencies>
 ```
@@ -102,6 +102,7 @@ AgvClient agvClient = new DefaultAgvClient(
 | 方法 | 说明 |
 |---|---|
 | `createTask(AgvCreateTaskDTO)` | 创建任务 |
+| `queryTaskStatus(AgvQueryTaskStatusDTO)` | 查询任务状态 |
 | `cancelTask(AgvCancelTaskDTO)` | 取消任务 |
 | `continueTask(AgvContinueTaskDTO)` | 继续任务 |
 | `priorityTask(AgvPriorityTaskDTO)` | 调整任务优先级 |
@@ -205,6 +206,41 @@ AgvResult<Object> result = agvClient.commonRequest("queryTaskStatus", params);
 
 `methodName` 会直接拼到 `base-url` 后面并透传给 AGV 调度系统。
 
+### 4.8 查询任务状态
+
+按任务号查询，支持批量：
+
+```java
+AgvQueryTaskStatusDTO request = new AgvQueryTaskStatusDTO();
+request.setTaskCodes(Arrays.asList("TASK-001", "TASK-002"));
+
+AgvResult<List<AgvTaskStatusDTO>> result = agvClient.queryTaskStatus(request);
+```
+
+按 AGV 查询：
+
+```java
+AgvQueryTaskStatusDTO request = new AgvQueryTaskStatusDTO();
+request.setAgvCode("AGV01");
+
+AgvResult<List<AgvTaskStatusDTO>> result = agvClient.queryTaskStatus(request);
+```
+
+说明：
+
+- `taskCodes` 与 `agvCode` 只能传其中之一。
+- 批量查询只能使用 `taskCodes`。
+- 两个字段都为空时接口返回参数错误。
+
+返回的 `AgvTaskStatusDTO` 字段：
+
+| 字段 | 说明 |
+|---|---|
+| `taskCode` | 任务单编号 |
+| `taskStatus` | 1-已创建，2-正在执行，5-取消完成，9-已结束，10-被打断 |
+| `agvCode` | AGV 编号，任务分配车后有值 |
+| `taskTyp` | 任务类型 |
+
 ## 5. 可选 REST 接口
 
 `agv.api.enabled=true` 后，jar 会自动注册以下接口，路径前缀由 `agv.api.base-path` 控制：
@@ -215,11 +251,19 @@ AgvResult<Object> result = agvClient.commonRequest("queryTaskStatus", params);
 | POST | `/business/agv/commonRequest/{methodName}` |
 | POST | `/business/agv/bindShelf` |
 | POST | `/business/agv/createTask` |
+| POST | `/business/agv/queryTaskStatus` |
 | POST | `/business/agv/continueTask` |
 | POST | `/business/agv/cancelTask` |
 | POST | `/business/agv/priorityTask` |
 
 请求示例：
+
+```json
+// POST /business/agv/queryTaskStatus
+{
+  "taskCodes": ["TASK-001", "TASK-002"]
+}
+```
 
 ```json
 // POST /business/agv/cancelTask
@@ -297,3 +341,4 @@ v3 SDK 没有跳过证书校验的开关，需要保证：
 | 1.0.3 | 包名迁移到 `com.zwznkj.rcs.v3.sdk`，自动装配改为无条件注册并给出配置提示 |
 | 1.0.4 | 补充 DTO 字段注释并发布 sources jar |
 | 1.0.5 | 失败时透传 AGV 真实错误并打印完整响应日志 |
+| 1.0.6 | 新增 `queryTaskStatus` 查询任务状态接口 |

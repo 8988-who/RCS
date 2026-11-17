@@ -5,7 +5,9 @@ import com.zwznkj.rcs.v3.sdk.dto.AgvCancelTaskDTO;
 import com.zwznkj.rcs.v3.sdk.dto.AgvContinueTaskDTO;
 import com.zwznkj.rcs.v3.sdk.dto.AgvCreateTaskDTO;
 import com.zwznkj.rcs.v3.sdk.dto.AgvPriorityTaskDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvQueryTaskStatusDTO;
 import com.zwznkj.rcs.v3.sdk.dto.AgvSyncMapDTO;
+import com.zwznkj.rcs.v3.sdk.dto.AgvTaskStatusDTO;
 
 import java.util.List;
 import java.util.Map;
@@ -34,6 +36,11 @@ public interface AgvClient {
      * 创建任务。
      */
     AgvResult<Void> createTask(AgvCreateTaskDTO dto);
+
+    /**
+     * 查询任务状态。
+     */
+    AgvResult<List<AgvTaskStatusDTO>> queryTaskStatus(AgvQueryTaskStatusDTO dto);
 
     /**
      * 继续任务。
